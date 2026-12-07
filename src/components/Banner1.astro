@@ -1,0 +1,90 @@
+---
+// Cartel de fin de año. Deja de abrirse solo desde esta fecha (hora de la Ciudad de México, UTC-6).
+const CADUCA = '2027-01-01T00:00:00-06:00';
+const CLAVE = 'banner-1-cerrado';
+---
+
+<dialog class="banner1" id="banner1" aria-label="Sesiones especiales para despedir el año" data-caduca={CADUCA} data-clave={CLAVE}>
+  <button type="button" class="banner1__close" aria-label="Cerrar" data-banner1-close>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+  </button>
+  <picture>
+    <source srcset="/assets/banner-1.webp" type="image/webp" />
+    <img class="banner1__img" src="/assets/banner-1.jpg" width="1131" height="1600" alt="Sesiones especiales para despedir el año: canalización y TRE con Karen" decoding="async" />
+  </picture>
+</dialog>
+
+<script>
+  const d = document.getElementById('banner1') as HTMLDialogElement | null;
+  if (d) {
+    const clave = d.dataset.clave as string;
+    const vigente = Date.now() < Date.parse(d.dataset.caduca as string);
+    let visto = false;
+    try { visto = sessionStorage.getItem(clave) === '1'; } catch (_) {}
+    const cerrar = () => {
+      document.documentElement.classList.remove('banner1-abierto');
+      try { sessionStorage.setItem(clave, '1'); } catch (_) {}
+      if (previo && previo.isConnected) previo.focus();
+    };
+    let previo: HTMLElement | null = null;
+    d.addEventListener('close', cerrar);
+    d.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === d || t.closest('[data-banner1-close]')) d.close();
+    });
+    if (vigente && !visto && typeof d.showModal === 'function') {
+      previo = document.activeElement as HTMLElement | null;
+      document.documentElement.classList.add('banner1-abierto');
+      d.showModal();
+      (d.querySelector('[data-banner1-close]') as HTMLElement).focus();
+    }
+  }
+</script>
+
+<style is:global>
+  .banner1 {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    background: rgba(12, 10, 16, 0.78);
+    align-items: center;
+    justify-content: center;
+    overscroll-behavior: contain;
+  }
+  .banner1[open] { display: flex; }
+  .banner1::backdrop { background: transparent; }
+  .banner1 picture { display: contents; }
+  .banner1__img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+  .banner1__close {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(12, 10, 16, 0.75);
+    color: #fff;
+    cursor: pointer;
+  }
+  .banner1__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  html.banner1-abierto { overflow: hidden; }
+</style>

@@ -4,20 +4,20 @@ import Eyebrow from '../components/Eyebrow.astro';
 import Button from '../components/Button.astro';
 
 const formacion = [
-  { titulo: 'Terapia de Respuesta Espiritual', con: 'Verónica Bau y Adriana Alcazar' },
-  { titulo: 'Sanación cuántica con rosas', con: 'Elda Salvador' },
-  { titulo: 'Radiestesia', con: 'Alida Morales' },
-  { titulo: 'Sanación angelical', con: 'Silvia de Torres' },
-  { titulo: 'Comunicación animal', con: 'Olga Porqueras y Clara Martí' },
-  { titulo: 'Doula del alma animal', con: 'Olga Porqueras' },
-  { titulo: 'Master Angel (comunicación angelical)', con: 'Peroshini Naidoo and Charles Virtue' },
-  { titulo: 'Numerología', con: 'Leonardo Apelbaum' },
-  { titulo: 'Sanación con cristales', con: 'Alejandra Salatino' },
-  { titulo: 'Registros akáshicos', con: 'Marta Campos' },
-  { titulo: 'Astrología', con: 'Jimena Zúñiga' },
-  { titulo: 'Reiki Usui nivel I y II', con: 'Alida Morales' },
-  { titulo: 'Sanación reconectiva · Reconexión', con: 'Eric Pearl' },
-  { titulo: 'Radiónica y péndulo egipcio', con: 'Silvia de Torres' },
+  { titulo: 'Terapia de Respuesta Espiritual', con: 'Verónica Bau (CL) y Adriana Alcázar (ECU)' },
+  { titulo: 'Sanación cuántica con rosas', con: 'Elda Salvador (MX)' },
+  { titulo: 'Radiestesia', con: 'Alida Morales (CL)' },
+  { titulo: 'Sanación angelical', con: 'Silvia de Torres (ARG)' },
+  { titulo: 'Comunicación animal', con: 'Olga Porqueras (ESP) y Clara Martí (ESP)' },
+  { titulo: 'Doula del alma animal', con: 'Olga Porqueras (ESP)' },
+  { titulo: 'Master Angel (comunicación angelical)', con: 'Peroshini Naidoo (EEUU) and Charles Virtue (EEUU)' },
+  { titulo: 'Numerología', con: 'Leonardo Apelbaum (ARG)' },
+  { titulo: 'Sanación con cristales', con: 'Alejandra Salatino (ARG)' },
+  { titulo: 'Registros akáshicos', con: 'Chris Wilson (NZ)' },
+  { titulo: 'Astrología', con: 'Jimena Zúñiga (CL)' },
+  { titulo: 'Reiki Usui nivel I y II', con: 'Alida Morales (CL)' },
+  { titulo: 'Sanación reconectiva · Reconexión', con: 'Eric Pearl (EEUU)' },
+  { titulo: 'Radiónica y péndulo egipcio', con: 'Silvia de Torres (ARG)' },
 ];
 ---
 
@@ -98,10 +98,6 @@ const formacion = [
                 <span class="training__list-item-con">{item.con}</span>
               </li>
             ))}
-            <li class="training__list-item--full">
-              <span class="training__list-item-title">Actualmente cursando</span>
-              <span class="training__list-item-con">Segundo nivel de Sanación cuántica con rosas</span>
-            </li>
           </ul>
         </div>
       </div>
@@ -299,10 +295,6 @@ const formacion = [
     gap: 2px;
   }
 
-  .training__list-item--full {
-    grid-column: 2;
-  }
-
   .training__list-item-title {
     font-size: 14px;
     line-height: 1.25;
@@ -353,10 +345,6 @@ const formacion = [
     .training__grid,
     .training__list {
       grid-template-columns: 1fr;
-    }
-
-    .training__list-item--full {
-      grid-column: 1;
     }
   }
 </style>

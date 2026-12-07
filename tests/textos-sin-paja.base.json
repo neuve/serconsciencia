@@ -487,5 +487,19 @@
       "segunda frase",
       "más de 20 palabras"
     ]
+  },
+  {
+    "archivo": "src/pages/sobre.astro",
+    "texto": "Peroshini Naidoo (EEUU) and Charles Virtue (EEUU)",
+    "senales": [
+      "estado EN MAYÚSCULAS"
+    ]
+  },
+  {
+    "archivo": "src/pages/sobre.astro",
+    "texto": "Eric Pearl (EEUU)",
+    "senales": [
+      "estado EN MAYÚSCULAS"
+    ]
   }
 ]

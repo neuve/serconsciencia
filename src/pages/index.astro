@@ -7,6 +7,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import LeadMagnet from '../components/LeadMagnet.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import Faq from '../components/Faq.astro';
+import Banner1 from "../components/Banner1.astro";
 import { testimoniosFull } from '../data/testimonios';
 import { faqsHome } from '../data/faqs';
 
@@ -14,6 +15,7 @@ const destacados = testimoniosFull.filter((t) => t.destacado);
 ---
 
 <Base title="Inicio">
+  <Banner1 />
   <!-- HERO -->
   <section class="hero bleed">
     <img src="/assets/hero-yo-11.jpg" alt="" class="hero__bg anim-zoom" />
