@@ -465,14 +465,6 @@
     ]
   },
   {
-    "archivo": "src/pages/index.astro",
-    "texto": "Lleva tu cuerpo a un espacio de tranquilidad, seguridad y comodidad. Un audio guiado para entrenar tu propio poder de autorregulación — uno de los grandes regalos que hoy puedes hacerte.",
-    "senales": [
-      "segunda frase",
-      "más de 20 palabras"
-    ]
-  },
-  {
     "archivo": "src/pages/terapias.astro",
     "texto": "Cada sesión es una puerta distinta hacia la claridad y la sanación. Explora cada una y elige la que resuene con tu momento.",
     "senales": [

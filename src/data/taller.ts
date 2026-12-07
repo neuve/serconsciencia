@@ -30,3 +30,34 @@ export const talleresRealizados: string[] = [
   'Pensar distinto, vivir distinto',
   'Taller reserva energética',
 ];
+
+// Talleres con fecha. La página los reparte entre «Próximos» y «Talleres pasados»
+// según `fechaFin` (YYYY-MM-DD, día último del taller, hora de la Ciudad de México):
+// al construir, y otra vez en el navegador al cargar. Para anunciar uno nuevo,
+// se agrega aquí con su `fechaFin` y no hace falta tocar la página.
+export interface Taller {
+  titulo: string;
+  fechas: string;
+  lugar: string;
+  descripcion: string;
+  fechaFin: string;
+  href?: string;
+}
+
+export const talleres: Taller[] = [
+  {
+    titulo: 'El club de los martes',
+    fechas: '18 y 25 de agosto, 1 y 8 de septiembre de 2026',
+    lugar: 'Online, sólo Chile',
+    descripcion: 'Péndulo, meditaciones, arcángeles, conversaciones y experimentos, cada martes.',
+    fechaFin: '2026-09-08',
+    href: '/club-de-los-martes/',
+  },
+  {
+    titulo: 'Taller de péndulo terapéutico',
+    fechas: '5 y 12 de septiembre de 2026',
+    lugar: 'Presencial, Col. Nápoles, CDMX',
+    descripcion: 'Curso intensivo de radiestesia para apoyar procesos terapéuticos.',
+    fechaFin: '2026-09-12',
+  },
+];

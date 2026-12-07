@@ -1,26 +1,30 @@
 ---
+// Caja de suscripción: manda nombre y correo al Apps Script de inessentia.mx
+// (acción `contacto`, hoja `Contactos`). Ver src/data/suscripcion-config.ts.
+// Para probar sin ensuciar la hoja real: construir o correr el dev con
+// PUBLIC_SUSCRIPCION_PRUEBA=1; los envíos van a la pestaña `Contactos-prueba` y no avisan por correo.
+// Sin esa variable, la marca de prueba no existe en el código que sirve el sitio.
 interface Props {
   eyebrow?: string;
   title: string;
   italicWord?: string;
   description: string;
   buttonLabel?: string;
+  mensaje: string;
+  exito: string;
   class?: string;
 }
 
 const {
-  eyebrow = 'Regalo · 100% gratuito',
+  eyebrow = 'Avisos',
   title,
   italicWord,
   description,
-  buttonLabel = 'La necesito',
+  buttonLabel = 'Suscribirme',
+  mensaje,
+  exito,
   class: className,
 } = Astro.props;
-
-// NOTA: no hay backend conectado todavía. El submit se intercepta en
-// el cliente y simula un estado "enviado" (ver <script> abajo). Falta
-// integrar un proveedor real (Mailchimp / Resend / etc.) que reciba
-// el email y entregue el recurso.
 ---
 
 <section class:list={['lead-magnet bleed', className]}>
@@ -31,43 +35,107 @@ const {
       {italicWord && <span class="lead-magnet__italic">{italicWord}</span>}
     </h2>
     <p class="lead-magnet__desc">{description}</p>
-    <form class="lead-magnet__form" data-lead-form>
+    <form class="lead-magnet__form" data-lead-form data-mensaje={mensaje} data-exito={exito} novalidate>
+      <label class="lead-magnet__label" for="lead-nombre">Nombre</label>
       <input
+        id="lead-nombre"
+        type="text"
+        name="nombre"
+        required
+        maxlength="100"
+        autocomplete="name"
+        placeholder="tu nombre"
+        class="lead-magnet__input"
+      />
+      <label class="lead-magnet__label" for="lead-email">Correo</label>
+      <input
+        id="lead-email"
         type="email"
         name="email"
         required
+        maxlength="120"
+        autocomplete="email"
         placeholder="tu correo"
         class="lead-magnet__input"
-        data-lead-input
       />
+      <input class="lead-magnet__trampa" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button type="submit" class="lead-magnet__submit" data-lead-submit>
         {buttonLabel}
         <span class="lead-magnet__dot" aria-hidden="true"></span>
       </button>
     </form>
-    <p class="lead-magnet__note" data-lead-note aria-live="polite"></p>
+    <p class="lead-magnet__note" data-lead-note role="status" aria-live="polite"></p>
   </div>
 </section>
 
 <script>
+  import { RI_API, RI_TOKEN } from '../data/suscripcion-config';
+
+  const PRUEBA = import.meta.env.PUBLIC_SUSCRIPCION_PRUEBA === '1';
+
   document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+    const note = form.parentElement?.querySelector<HTMLParagraphElement>('[data-lead-note]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-lead-submit]');
+    const nombre = form.elements.namedItem('nombre') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const trampa = form.elements.namedItem('sitio_web') as HTMLInputElement;
+
+    function aviso(texto: string, error = false) {
+      if (!note) return;
+      note.textContent = texto;
+      note.classList.toggle('lead-magnet__note--error', error);
+    }
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
-      const note = form.parentElement?.querySelector<HTMLParagraphElement>('[data-lead-note]');
-      const submit = form.querySelector<HTMLButtonElement>('[data-lead-submit]');
-      const input = form.querySelector<HTMLInputElement>('[data-lead-input]');
-
-      if (!input || !input.checkValidity()) {
-        input?.reportValidity();
+      if (!nombre.value.trim()) {
+        aviso('Escribe tu nombre.', true);
+        nombre.focus();
+        return;
+      }
+      if (!email.value.trim() || !email.checkValidity()) {
+        aviso('Escribe un correo válido, por ejemplo nombre@correo.com.', true);
+        email.focus();
+        return;
+      }
+      // Trampa para bots: una persona no la ve ni la llena.
+      if (trampa.value) {
+        aviso(form.dataset.exito ?? '');
+        form.reset();
         return;
       }
 
-      // Simulación de envío exitoso — sin backend real todavía.
       if (submit) submit.disabled = true;
-      if (note) note.textContent = 'Gracias — revisa tu correo en unos minutos.';
-      input.value = '';
-      if (submit) submit.disabled = false;
+      aviso('Enviando…');
+
+      fetch(RI_API, {
+        method: 'POST',
+        // text/plain evita el preflight CORS, que Apps Script no contesta.
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          token: RI_TOKEN,
+          form: 'contacto',
+          ...(PRUEBA ? { prueba: true } : {}),
+          nombre: nombre.value.trim(),
+          contacto: email.value.trim(),
+          mensaje: form.dataset.mensaje ?? '',
+          idioma: 'es',
+          pagina: 'karensilva.mx' + location.pathname,
+        }),
+      })
+        .then((r) => r.json())
+        .then((res) => {
+          if (!res || !res.ok) throw new Error(res && res.error);
+          aviso(form.dataset.exito ?? '');
+          form.reset();
+        })
+        .catch(() => {
+          aviso('No se pudo guardar tu suscripción, inténtalo de nuevo.', true);
+        })
+        .then(() => {
+          if (submit) submit.disabled = false;
+        });
     });
   });
 </script>
@@ -166,6 +234,32 @@ const {
     border-radius: var(--r-dot);
     background: var(--amber);
     flex: none;
+  }
+
+  .lead-magnet__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .lead-magnet__trampa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .lead-magnet__submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .lead-magnet__note--error {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .lead-magnet__note {
