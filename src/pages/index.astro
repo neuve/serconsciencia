@@ -6,6 +6,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
 import Faq from '../components/Faq.astro';
+import LeadMagnet from '../components/LeadMagnet.astro';
 import Banner1 from "../components/Banner1.astro";
 import { testimoniosFull } from '../data/testimonios';
 import { faqsHome } from '../data/faqs';
@@ -122,11 +123,16 @@ const destacados = testimoniosFull.filter((t) => t.destacado);
     </div>
   </section>
 
-  <!-- LEAD MAGNET: retirado el 2026-12-06. La caja ahora recoge correos de verdad y el audio
-       «Meditación para armonizar y enraizar» aún no existe. Cuando exista, volvería aquí:
-       <LeadMagnet eyebrow="Regalo · 100% gratuito" title="Meditación para armonizar y" italicWord="enraizar."
-         description="…" buttonLabel="La necesito" mensaje="Regalo: meditación para armonizar y enraizar" exito="…" />
-       y habría que importar LeadMagnet otra vez. -->
+  <!-- LISTA DE CORREOS -->
+  <LeadMagnet
+    eyebrow="Mi lista de correos"
+    title="Anótate en mi lista de"
+    italicWord="correos."
+    description="Te enviaré noticias de los próximos cursos y talleres."
+    buttonLabel="Anotarme"
+    mensaje="Suscripción a la lista de correos"
+    exito="Listo, ya estás en mi lista de correos."
+  />
 
   <!-- TESTIMONIOS -->
   <section class="testimonials">
