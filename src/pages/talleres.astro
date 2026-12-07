@@ -53,7 +53,7 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     </div>
   </section>
 
-  <section class="section realizados-section">
+  <section class="section">
     <div class="gutter">
       <div class="eyebrow-line" style="color: var(--sage); margin-bottom: var(--stack-cta);">Talleres pasados</div>
       <div class="taller-lista" data-lista="pasados">
@@ -67,7 +67,7 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
       </div>
       <div class="aprender-grid">
         {talleresRealizados.map((t) => (
-          <div class="aprender-item realizados-item">
+          <div class="aprender-item">
             <span class="aprender-item__dot" aria-hidden="true"></span>
             <div class="aprender-item__text">{t}</div>
           </div>
@@ -168,15 +168,6 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     font-size: 16px;
     line-height: 1.5;
     color: var(--ink-mid);
-  }
-
-  /* Mismo tono que la tarjeta de "Canalización angelical" en /terapias. */
-  .realizados-section {
-    background: var(--sage-tone-3);
-  }
-
-  .realizados-item {
-    border-bottom-color: rgba(var(--line-rgb), 0.14);
   }
 
 </style>
