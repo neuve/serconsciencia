@@ -11,7 +11,8 @@ import { talleres, talleresRealizados } from '../data/taller';
 
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
 const proximos = talleres.filter((t) => t.fechaFin >= hoy);
-const pasados = talleres.filter((t) => t.fechaFin < hoy);
+// Los vencidos van primero, del más reciente al más viejo, y se ven como un renglón más.
+const pasados = talleres.filter((t) => t.fechaFin < hoy).sort((a, b) => b.fechaFin.localeCompare(a.fechaFin));
 ---
 
 <Base
@@ -56,18 +57,15 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
   <section class="section">
     <div class="gutter">
       <div class="eyebrow-line" style="color: var(--sage); margin-bottom: var(--stack-cta);">Talleres pasados</div>
-      <div class="taller-lista" data-lista="pasados">
+      <div class="aprender-grid" data-lista="pasados">
         {pasados.map((t) => (
-          <article class="taller-card taller-card--pasado" data-taller data-fin={t.fechaFin}>
-            <h3 class="taller-card__titulo">{t.titulo}</h3>
-            <p class="taller-card__meta">{t.fechas} · {t.lugar}</p>
-            <p class="taller-card__desc">{t.descripcion}</p>
-          </article>
+          <div class="aprender-item realizados-item" data-fin={t.fechaFin}>
+            <span class="aprender-item__dot" aria-hidden="true"></span>
+            <div class="aprender-item__text">{t.titulo}</div>
+          </div>
         ))}
-      </div>
-      <div class="aprender-grid">
         {talleresRealizados.map((t) => (
-          <div class="aprender-item">
+          <div class="aprender-item realizados-item">
             <span class="aprender-item__dot" aria-hidden="true"></span>
             <div class="aprender-item__text">{t}</div>
           </div>
@@ -79,17 +77,31 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
 
 <script>
   // Pasa a «pasados» los talleres cuya fecha de fin ya terminó (hora de la Ciudad de México).
+  // Cada uno queda como un renglón más de la lista, sólo con el título, y la tarjeta de «próximos» se quita.
   // Sin JavaScript, queda el reparto hecho al construir la página.
   const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
   const proximos = document.querySelector<HTMLElement>('[data-lista="proximos"]');
   const pasados = document.querySelector<HTMLElement>('[data-lista="pasados"]');
   if (proximos && pasados) {
     proximos.querySelectorAll<HTMLElement>('[data-taller][data-fin]').forEach((card) => {
-      if ((card.dataset.fin ?? '') < hoy) {
-        card.classList.add('taller-card--pasado');
-        card.querySelector('.taller-card__cta')?.remove();
-        pasados.prepend(card);
-      }
+      const fin = card.dataset.fin ?? '';
+      if (fin >= hoy) return;
+      const renglon = document.createElement('div');
+      renglon.className = 'aprender-item realizados-item';
+      renglon.dataset.fin = fin;
+      const punto = document.createElement('span');
+      punto.className = 'aprender-item__dot';
+      punto.setAttribute('aria-hidden', 'true');
+      const texto = document.createElement('div');
+      texto.className = 'aprender-item__text';
+      texto.textContent = card.querySelector('.taller-card__titulo')?.textContent ?? '';
+      renglon.append(punto, texto);
+      // Entre los vencidos, del más reciente al más viejo; antes de los de `talleresRealizados`, que no llevan fecha.
+      const siguiente = Array.from(pasados.children).find(
+        (el) => !(el as HTMLElement).dataset.fin || ((el as HTMLElement).dataset.fin ?? '') < fin,
+      );
+      pasados.insertBefore(renglon, siguiente ?? null);
+      card.remove();
     });
     const seccion = document.getElementById('proximos');
     if (seccion) seccion.hidden = proximos.children.length === 0;
@@ -117,7 +129,6 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     border-radius: var(--r-band);
     padding: var(--box-padding);
   }
-  .taller-card--pasado { background: transparent; padding: 22px 28px; }
   .taller-card__titulo { font-family: var(--font-display); font-weight: 600; font-size: 26px; color: var(--sage); margin: 0; }
   .taller-card__meta { font-size: 14px; color: var(--ink-mid); margin: 8px 0 0; }
   .taller-card__desc { font-size: 16px; line-height: 1.5; color: var(--ink-body); margin: 10px 0 0; }
@@ -135,6 +146,7 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     background: var(--sand);
   }
 
+  /* Los renglones que crea el script no llevan el atributo de ámbito de Astro: por eso :global. */
   .aprender-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -147,7 +159,7 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     }
   }
 
-  .aprender-item {
+  .aprender-grid :global(.aprender-item) {
     display: flex;
     gap: 14px;
     align-items: flex-start;
@@ -155,7 +167,7 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     border-bottom: 1px solid var(--hairline-soft);
   }
 
-  .aprender-item__dot {
+  .aprender-grid :global(.aprender-item__dot) {
     flex: none;
     width: 7px;
     height: 7px;
@@ -164,7 +176,7 @@ const pasados = talleres.filter((t) => t.fechaFin < hoy);
     margin-top: 8px;
   }
 
-  .aprender-item__text {
+  .aprender-grid :global(.aprender-item__text) {
     font-size: 16px;
     line-height: 1.5;
     color: var(--ink-mid);
