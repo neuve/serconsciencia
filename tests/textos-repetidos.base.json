@@ -1,0 +1,178 @@
+[
+  {
+    "archivo": "src/components/Banner1.astro",
+    "par": "sesiones especiales",
+    "textos": [
+      "Sesiones especiales para despedir el año",
+      "Sesiones especiales para despedir el año: canalización y TRE con Karen"
+    ]
+  },
+  {
+    "archivo": "src/components/Banner1.astro",
+    "par": "especiales despedir",
+    "textos": [
+      "Sesiones especiales para despedir el año",
+      "Sesiones especiales para despedir el año: canalización y TRE con Karen"
+    ]
+  },
+  {
+    "archivo": "src/components/Banner1.astro",
+    "par": "despedir ano",
+    "textos": [
+      "Sesiones especiales para despedir el año",
+      "Sesiones especiales para despedir el año: canalización y TRE con Karen"
+    ]
+  },
+  {
+    "archivo": "src/layouts/Base.astro",
+    "par": "karen silva",
+    "textos": [
+      "Karen Silva — Terapias energéticas, comunicación animal y talleres para acompañar procesos de sanación en humanos y animales.",
+      "X · Karen Silva"
+    ]
+  },
+  {
+    "archivo": "src/pages/aviso-de-privacidad.astro",
+    "par": "google analytics",
+    "textos": [
+      "Google Analytics 4",
+      "desactivar Google Analytics en este navegador"
+    ]
+  },
+  {
+    "archivo": "src/pages/club-de-los-martes.astro",
+    "par": "cada martes",
+    "textos": [
+      "Péndulo, meditaciones, arcángeles, conversaciones, experimentos... y todo lo que vaya apareciendo. Encuentros online cada martes.",
+      "¿Qué puede aparecer cada martes?"
+    ]
+  },
+  {
+    "archivo": "src/pages/club-de-los-martes.astro",
+    "par": "online solo",
+    "textos": [
+      "Club online · Sólo Chile",
+      "Online, sólo Chile"
+    ]
+  },
+  {
+    "archivo": "src/pages/club-de-los-martes.astro",
+    "par": "solo chile",
+    "textos": [
+      "Club online · Sólo Chile",
+      "Online, sólo Chile"
+    ]
+  },
+  {
+    "archivo": "src/pages/comunicacion-animal.astro",
+    "par": "quieres saber",
+    "textos": [
+      "Quieres saber cómo brindarle una mejor calidad de vida.",
+      "¿Quieres saber cómo se siente tu animal?"
+    ]
+  },
+  {
+    "archivo": "src/pages/comunicacion-animal.astro",
+    "par": "saber como",
+    "textos": [
+      "Quieres saber cómo brindarle una mejor calidad de vida.",
+      "¿Quieres saber cómo se siente tu animal?"
+    ]
+  },
+  {
+    "archivo": "src/pages/comunicacion-animal.astro",
+    "par": "comunicacion animal",
+    "textos": [
+      "Comunicación animal",
+      "COMUNICACIÓN ANIMAL"
+    ]
+  },
+  {
+    "archivo": "src/pages/design-system.astro",
+    "par": "excepcion secciones",
+    "textos": [
+      "Excepción: secciones cortas",
+      "Excepción: secciones largas"
+    ]
+  },
+  {
+    "archivo": "src/pages/design-system.astro",
+    "par": "design system",
+    "textos": [
+      "Design system",
+      "Design system."
+    ]
+  },
+  {
+    "archivo": "src/pages/talleres.astro",
+    "par": "avisos talleres",
+    "textos": [
+      "Avisos de talleres",
+      "Suscripción a avisos de talleres"
+    ]
+  },
+  {
+    "archivo": "src/pages/talleres.astro",
+    "par": "cuando haya",
+    "textos": [
+      "Entérate cuando haya",
+      "Listo, te avisaremos cuando haya fechas de 2027."
+    ]
+  },
+  {
+    "archivo": "src/pages/talleres.astro",
+    "par": "proximos talleres",
+    "textos": [
+      "Deja tu nombre y tu correo para enterarte de los próximos talleres.",
+      "Próximos talleres"
+    ]
+  },
+  {
+    "archivo": "src/pages/testimonios.astro",
+    "par": "palabras quienes",
+    "textos": [
+      "Palabras de quienes han caminado sus procesos de sanación en compañía de Karen Silva.",
+      "Palabras de quienes han caminado sus procesos de sanación en compañía. Cada historia es única — estas son algunas que se compartieron con permiso."
+    ]
+  },
+  {
+    "archivo": "src/pages/testimonios.astro",
+    "par": "quienes han",
+    "textos": [
+      "Palabras de quienes han caminado sus procesos de sanación en compañía de Karen Silva.",
+      "Palabras de quienes han caminado sus procesos de sanación en compañía. Cada historia es única — estas son algunas que se compartieron con permiso."
+    ]
+  },
+  {
+    "archivo": "src/pages/testimonios.astro",
+    "par": "han caminado",
+    "textos": [
+      "Palabras de quienes han caminado sus procesos de sanación en compañía de Karen Silva.",
+      "Palabras de quienes han caminado sus procesos de sanación en compañía. Cada historia es única — estas son algunas que se compartieron con permiso."
+    ]
+  },
+  {
+    "archivo": "src/pages/testimonios.astro",
+    "par": "caminado procesos",
+    "textos": [
+      "Palabras de quienes han caminado sus procesos de sanación en compañía de Karen Silva.",
+      "Palabras de quienes han caminado sus procesos de sanación en compañía. Cada historia es única — estas son algunas que se compartieron con permiso."
+    ]
+  },
+  {
+    "archivo": "src/pages/testimonios.astro",
+    "par": "procesos sanacion",
+    "textos": [
+      "Palabras de quienes han caminado sus procesos de sanación en compañía de Karen Silva.",
+      "Palabras de quienes han caminado sus procesos de sanación en compañía. Cada historia es única — estas son algunas que se compartieron con permiso."
+    ]
+  },
+  {
+    "archivo": "src/pages/testimonios.astro",
+    "par": "sanacion compania",
+    "textos": [
+      "Palabras de quienes han caminado sus procesos de sanación en compañía de Karen Silva.",
+      "Palabras de quienes han caminado sus procesos de sanación en compañía. Cada historia es única — estas son algunas que se compartieron con permiso."
+    ]
+  }
+]
