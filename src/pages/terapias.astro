@@ -3,6 +3,11 @@ import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import TherapyCard from '../components/TherapyCard.astro';
 import { terapias } from '../data/terapias';
+import { services } from '../data/services';
+
+// Doula no está en `terapias` porque esa lista también arma el submenú móvil.
+// Los textos salen de su página, igual que en la banda de /comunicacion-animal/.
+const doula = services.doula;
 ---
 
 <Base
@@ -31,6 +36,14 @@ import { terapias } from '../data/terapias';
           class={`anim-float-delay-${Math.min((i % 3) + 1, 3)}`}
         />
       ))}
+      <TherapyCard
+        title={doula.nombre}
+        eyebrow={doula.eyebrow}
+        summary={doula.frase.split(' — ')[0]}
+        tone="#3f5449"
+        href="/servicios/doula/"
+        class="therapy-card--wide anim-float-delay-1"
+      />
     </div>
   </section>
 </Base>
@@ -46,6 +59,11 @@ import { terapias } from '../data/terapias';
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--grid-gap);
+  }
+
+  /* Tarjeta suelta (la séptima): ocupa la fila entera para no dejar un hueco. */
+  .therapy-grid :global(.therapy-card--wide) {
+    grid-column: 1 / -1;
   }
 
   @media (max-width: 720px) {
