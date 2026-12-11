@@ -36,6 +36,7 @@ Horas en UTC. En CDMX son 6 horas menos.
 | 2026-11-23 15:48 | `448c6657` | `f723217` | Duración de akáshicos de 90 a 60 minutos (vuelve a lo de antes del 2026-11-06), pedido de Patricio. IndexNow: 200 para 1 URL | `/servicios/akashicos/` | No |
 | 2026-12-07 00:54 | `7b588fbe` | `4f44d68`, `f5272cd`, `e2440ca` | Formación de /sobre/ con el país de cada maestra y Chris Wilson en akáshicos; Banner 1 modal de fin de año en la portada. /talleres/: «Próximamente talleres 2027», talleres pasados y caja de suscripción que envía de verdad al Apps Script; se quita el regalo de la portada y cambia un párrafo del aviso de privacidad. IndexNow: 200 para las 4 URLs | `/`, `/sobre/`, `/talleres/`, `/aviso-de-privacidad/` | No |
 | 2026-12-07 02:38 | `5516574a` | `2e3463c`, `3a1ed49`, `0b563c4`, `e772cff` | /talleres/: los vencidos pasan a la lista simple de pasados y cambia el texto de la caja de avisos; nueva prueba de textos repetidos. Portada: vuelve la caja de lista de correos (LeadMagnet). IndexNow: 200 para 2 URLs | `/`, `/talleres/` | No |
+| 2026-12-11 04:20 | `eefe38d3` | `db1c9fa` | /terapias/: tarjeta de Doula del alma animal al final de la rejilla, validada por Patricio en capturas (2026-12-10). IndexNow: 200 para 1 URL | `/terapias/` | No |
 
 **De dónde salen los datos de las filas anteriores al 2026-11-06.** Las fechas y versiones son de
 `npx wrangler deployments list` (leído el 2026-11-06; el control positivo es que la última versión
