@@ -2,6 +2,7 @@
 // El 2026-11-10 Karen cambió en su panel de la agenda (base `karen-agenda-d1`) el CLP de
 // comunicación animal (35,000 → 40,000) y la Sanación integral (2,366/123,000/133 →
 // 2,300/120,000/130); aquí se copian a mano: el sitio no lee la agenda.
+// El 2026-12-14 Patricio pidió publicar la lectura de registros akáshicos: 900 MXN, 40,000 CLP y 50 USD.
 //
 // Única fuente: ninguna página escribe una cifra a mano. `services.ts` enlaza
 // cada servicio con una llave de aquí (`precio`), y comunicacion-animal.astro
@@ -20,6 +21,7 @@ export interface Precio {
 
 export const precios = {
   canal: { mxn: 1000, clp: 45000, usd: 60 },
+  akashicos: { mxn: 900, clp: 40000, usd: 50 },
   animal: { mxn: 800, clp: 40000, usd: 50 },
   ankh: { mxn: 888, clp: 35000, usd: 45 },
   rosas: { mxn: 800, clp: 40000, usd: 50 },

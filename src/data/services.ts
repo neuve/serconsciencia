@@ -135,8 +135,9 @@ export const services: Record<string, Service> = {
     detalles: [
       { label: 'Duración', val: '60 minutos' },
       { label: 'Frecuencia', val: 'Cuando lo necesites' },
-      { label: 'Modalidad', val: 'Online' },
+      { label: 'Modalidad', val: 'Online y presencial en CDMX' },
     ],
+    precio: 'akashicos',
     rel: { nombre: 'Canalización y TRE', desc: 'Limpia los bloqueos que hoy te detienen.', key: 'canal' },
   },
   rosas: {
